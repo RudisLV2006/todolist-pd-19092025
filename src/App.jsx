@@ -1,12 +1,16 @@
 import { useState } from 'react'
 import './App.css'
 
+let nextId = 0;
+
 export default function App() {
+  
   const [task, setTask] = useState();
-  const [tasks, setTasks] = useState([]);
+  const [list, setList] = useState([]);
 
   function createTask(){
-    console.log(task)
+    setList([...list, {id: nextId++, task:task}])
+    list.map(task => console.log(task));
   }
 
   return (
@@ -16,6 +20,11 @@ export default function App() {
       <input type="text" name="task" id="task" placeholder='What need to be done?'
       onChange={(e) => setTask(e.target.value)}/>
       <button onClick={createTask}>Add</button>
+
+
+      <ul name="list">
+        
+      </ul>
     </>
   )
 }
