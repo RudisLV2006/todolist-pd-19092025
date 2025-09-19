@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './App.css'
+// import './App.css'
 
 let nextId = 0;
 
@@ -10,7 +10,7 @@ export default function App() {
 
   function createTask(){
     setList([...list, {id: nextId++, task:task}])
-    list.map(task => console.log(task));
+    // list.map(task => console.log(task));
   }
 
   return (
