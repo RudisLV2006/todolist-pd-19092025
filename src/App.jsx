@@ -23,7 +23,18 @@ export default function App() {
 
 
       <ul name="list">
-        
+        {!list.length>= 1 ? `No tasks yet - add one above!`: 
+        list.map(task => (
+            <li key={task.id}> {task.task}
+            
+            <button onClick={() => {
+              setList(
+                list.filter(t => t.id !== task.id)
+              )
+            }}>X</button>
+            
+             </li>
+            ))}
       </ul>
     </>
   )
