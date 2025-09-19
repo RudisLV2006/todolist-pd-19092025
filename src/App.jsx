@@ -31,7 +31,7 @@ export default function App() {
             
             <button onClick={() => {
               setList(
-                // Dzēš ārā uzdevumu, kurām ir vienādi id
+                // Dzēš ārā uzdevumu, kurām ir vienādi id(filter => tiek izveidots jauns masīvs, kurām nav šis elements)
                 list.filter(t => t.id !== task.id)
               )
             }}>X</button>
@@ -42,3 +42,4 @@ export default function App() {
     </>
   )
 }
+// https://react.dev/learn/updating-arrays-in-state#updating-arrays-without-mutation
