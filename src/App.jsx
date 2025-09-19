@@ -9,6 +9,7 @@ export default function App() {
   const [list, setList] = useState([]);
 
   function createTask(){
+    // Tiek ņemts katrs uzdevums, kas ir masīvā atsevišķi un ierakstīts atpakaļ sarakstā, kopā ar jaunu
     setList([...list, {id: nextId++, task:task}])
     // list.map(task => console.log(task));
   }
@@ -24,11 +25,13 @@ export default function App() {
 
       <ul name="list">
         {!list.length>= 1 ? `No tasks yet - add one above!`: 
+        // Iet cauri visiem elementiem masīvā
         list.map(task => (
             <li key={task.id}> {task.task}
             
             <button onClick={() => {
               setList(
+                // Dzēš ārā uzdevumu, kurām ir vienādi id
                 list.filter(t => t.id !== task.id)
               )
             }}>X</button>
